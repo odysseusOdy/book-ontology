@@ -1,0 +1,87 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/ontology/books#> .
+
+# Определение
+ex:BookOntology rdf:type owl:Ontology ;
+    rdfs:comment "Ontology for books, authors, publishers, and genres." ;
+    owl:versionIRI <http://example.org/ontology/books/v1.0> .
+
+# Классы
+ex:Book rdf:type rdfs:Class ;
+    rdfs:label "Book" ;
+    rdfs:comment "Represents a published literary work." .
+
+ex:Author rdf:type rdfs:Class ;
+    rdfs:label "Author" ;
+    rdfs:comment "Represents an individual who wrote a book." .
+
+ex:Publisher rdf:type rdfs:Class ;
+    rdfs:label "Publisher" ;
+    rdfs:comment "Represents an entity that publishes books." .
+
+ex:Genre rdf:type rdfs:Class ;
+    rdfs:label "Genre" ;
+    rdfs:comment "Represents a category of literary works." .
+
+ex:Novel rdf:type rdfs:Class ;
+    rdfs:label "Novel" ;
+    rdfs:subClassOf ex:Book ;
+    rdfs:comment "A long fictional narrative." .
+
+# Свойства
+ex:hasAuthor rdf:type owl:ObjectProperty ;
+    rdfs:label "has author" ;
+    rdfs:domain ex:Book ; 
+    rdfs:range ex:Author ; 
+    rdfs:comment "Relates a book to its author." .
+
+ex:publishedBy rdf:type owl:ObjectProperty ;
+    rdfs:label "published by" ;
+    rdfs:domain ex:Book ;
+    rdfs:range ex:Publisher ;
+    rdfs:comment "Relates a book to its publisher." .
+
+ex:hasGenre rdf:type owl:ObjectProperty ;
+    rdfs:label "has genre" ;
+    rdfs:domain ex:Book ;
+    rdfs:range ex:Genre ;
+    rdfs:comment "Relates a book to its genre." .
+
+ex:title rdf:type owl:DatatypeProperty ;
+    rdfs:label "title" ;
+    rdfs:domain ex:Book ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The title of the book." .
+
+ex:publicationYear rdf:type owl:DatatypeProperty ;
+    rdfs:label "publication year" ;
+    rdfs:domain ex:Book ;
+    rdfs:range xsd:gYear ;
+    rdfs:comment "The year the book was published." .
+
+ex:authorName rdf:type owl:DatatypeProperty ;
+    rdfs:label "author name" ;
+    rdfs:domain ex:Author ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The full name of the author." .
+
+ex:birthDate rdf:type owl:DatatypeProperty ;
+    rdfs:label "birth date" ;
+    rdfs:domain ex:Author ;
+    rdfs:range xsd:date ;
+    rdfs:comment "The birth date of the author." .
+
+ex:publisherName rdf:type owl:DatatypeProperty ;
+    rdfs:label "publisher name" ;
+    rdfs:domain ex:Publisher ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The name of the publisher." .
+
+ex:genreName rdf:type owl:DatatypeProperty ;
+    rdfs:label "genre name" ;
+    rdfs:domain ex:Genre ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The name of the genre." .

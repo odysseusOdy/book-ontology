@@ -1,0 +1,30 @@
+@prefix ex: <http://example.org/ontology/books#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Экземпляры
+ex:theHobbit rdf:type ex:Book ;
+    ex:title "The Hobbit" ;
+    ex:publicationYear "1937"^^xsd:gYear ;
+    ex:hasAuthor ex:tolkien ;
+    ex:publishedBy ex:allenAndUnwin ;
+    ex:hasGenre ex:fantasy .
+
+ex:lordOfTheRings rdf:type ex:Novel ;
+    ex:title "The Lord of the Rings" ;
+    ex:publicationYear "1954"^^xsd:gYear ;
+    ex:hasAuthor ex:tolkien ;
+    ex:publishedBy ex:allenAndUnwin ;
+    ex:hasGenre ex:fantasy .
+
+ex:tolkien rdf:type ex:Author ;
+    ex:authorName "J.R.R. Tolkien" ;
+    ex:birthDate "1892-01-03"^^xsd:date .
+
+ex:allenAndUnwin rdf:type ex:Publisher ;
+    ex:publisherName "Allen & Unwin" .
+
+ex:fantasy rdf:type ex:Genre ;
+    ex:genreName "Fantasy" .
+
+ex:sciFi rdf:type ex:Genre ;
+    ex:genreName "Science Fiction" .
